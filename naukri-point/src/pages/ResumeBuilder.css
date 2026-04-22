@@ -1,0 +1,380 @@
+/* ===== Resume Builder Page ===== */
+.rb-page { padding-top: 80px; padding-bottom: 60px; min-height: 100vh; }
+
+.rb-header {
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.rb-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.rb-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* Layout */
+.rb-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 60px;
+  align-items: start;
+}
+
+/* === Editor Panel === */
+.rb-editor {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Upload Box */
+.rb-upload-box {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  position: relative;
+}
+
+.rb-upload-box:hover {
+  border-color: var(--primary-blue);
+  background: rgba(26, 115, 232, 0.02);
+}
+
+.rb-upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+}
+
+.rb-upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rb-upload-hint {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.rb-upload-msg {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.rb-upload-msg.success { color: #16a34a; }
+.rb-upload-msg.error { color: var(--primary-red); }
+
+/* Divider */
+.rb-divider-text {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+.rb-divider-text::before,
+.rb-divider-text::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+/* Tabs */
+.rb-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 4px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+}
+
+.rb-tab {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  flex: 1;
+  text-align: center;
+  min-width: fit-content;
+}
+
+.rb-tab:hover { color: var(--primary-blue); }
+
+.rb-tab.active {
+  background: var(--bg-secondary);
+  color: var(--primary-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form */
+.rb-form-section { display: flex; flex-direction: column; gap: 16px; }
+
+.rb-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.rb-card-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rb-card-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary-blue);
+}
+
+.rb-remove-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-red);
+  transition: background var(--transition-fast);
+  font-size: 0.9rem;
+}
+
+.rb-remove-btn:hover { background: rgba(229, 57, 53, 0.1); }
+
+.rb-add-btn {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--primary-blue);
+  font-weight: 600;
+  padding: 12px;
+  width: 100%;
+  transition: all var(--transition-fast);
+}
+
+.rb-add-btn:hover {
+  border-color: var(--primary-blue);
+  background: rgba(26, 115, 232, 0.03);
+}
+
+/* Skill preview */
+.rb-skill-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rb-skill-preview label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.rb-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag-preview {
+  background: rgba(26, 115, 232, 0.08);
+  color: var(--primary-blue);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* === Preview Panel === */
+.rb-preview-panel {
+  position: sticky;
+  top: 100px;
+}
+
+.rb-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.rb-download-btn {
+  gap: 6px !important;
+}
+
+.rb-preview {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 40px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  font-family: 'Inter', sans-serif;
+  min-height: 600px;
+  line-height: 1.6;
+}
+
+/* Preview internal styles */
+.rb-preview .header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.rb-preview .header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.rb-preview .header .title {
+  color: #64748b;
+  font-size: 14px;
+  margin: 4px 0 8px;
+}
+
+.rb-preview .header .contact {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.rb-preview .header .contact a {
+  color: var(--primary-blue);
+}
+
+.rb-preview h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  border-bottom: 2px solid var(--primary-blue);
+  padding-bottom: 3px;
+  margin: 18px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rb-preview h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.rb-preview p,
+.rb-preview li {
+  font-size: 12px;
+  color: #475569;
+}
+
+.rb-preview .summary {
+  text-align: center;
+  max-width: 80%;
+  margin: 0 auto 12px;
+  font-style: italic;
+}
+
+.rb-preview .grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3px;
+}
+
+.rb-preview .grid .right {
+  color: #64748b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.rb-preview .desc {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.rb-preview .item { margin-bottom: 12px; }
+
+.rb-preview .skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.rb-preview .skill-tag {
+  background: #eef2ff;
+  color: var(--primary-blue);
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rb-preview ul {
+  padding-left: 18px;
+  margin-top: 4px;
+  list-style: disc;
+}
+
+.rb-preview li {
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .rb-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rb-preview-panel {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .rb-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rb-tabs {
+    flex-direction: column;
+  }
+
+  .rb-title { font-size: 1.8rem; }
+  .rb-preview { padding: 24px; }
+}

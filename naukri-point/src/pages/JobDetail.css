@@ -1,0 +1,295 @@
+/* ===== Job Detail Page ===== */
+.job-detail-page {
+  padding-top: 72px;
+  min-height: 100vh;
+}
+
+.jd-header {
+  background: var(--gradient-hero);
+  padding: 40px 0 50px;
+}
+
+.jd-back-link {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.88rem;
+  margin-bottom: 24px;
+  transition: color var(--transition-fast);
+}
+
+.jd-back-link:hover {
+  color: white;
+}
+
+.jd-header-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.jd-company-logo-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.jd-header-info {
+  flex: 1;
+}
+
+.jd-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.jd-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.jd-company-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92rem;
+  flex-wrap: wrap;
+}
+
+.jd-company-name {
+  font-weight: 600;
+  color: var(--primary-blue-light);
+}
+
+.jd-dot {
+  opacity: 0.4;
+}
+
+/* Layout */
+.jd-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+/* Main */
+.jd-section {
+  margin-bottom: 36px;
+}
+
+.jd-section-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.jd-description {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.jd-requirements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jd-requirement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.jd-requirement-item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.jd-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jd-skill-tag {
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(26, 115, 232, 0.08);
+  color: var(--primary-blue);
+  border: 1px solid rgba(26, 115, 232, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.jd-skill-tag:hover {
+  background: var(--primary-blue);
+  color: white;
+}
+
+.jd-benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.jd-benefit-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Sidebar */
+.jd-sidebar {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+
+.jd-apply-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+}
+
+.jd-salary {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.jd-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.jd-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jd-meta-label {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.jd-meta-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.jd-apply-btn {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.jd-save-btn {
+  width: 100%;
+}
+
+.jd-share-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.jd-share-card h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.jd-share-links {
+  display: flex;
+  gap: 10px;
+}
+
+.jd-share-link {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--border-color);
+}
+
+.jd-share-link:hover {
+  background: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .jd-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .jd-header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jd-title {
+    font-size: 1.5rem;
+  }
+
+  .jd-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jd-sidebar {
+    position: static;
+  }
+}
